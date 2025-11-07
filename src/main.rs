@@ -7,6 +7,7 @@ mod tools;
 use std::sync::Arc;
 
 use config::AppConfig;
+use dotenv::dotenv;
 use error::Result;
 use jmap::JmapClient;
 use mcp::McpServer;
@@ -21,6 +22,7 @@ async fn main() {
 }
 
 async fn run() -> Result<()> {
+    dotenv().ok();
     init_tracing();
 
     let config = AppConfig::from_env()?;
